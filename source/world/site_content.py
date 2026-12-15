@@ -195,7 +195,7 @@ CHAPTERS = [
              dict(name="CaseUnion 4.0", when="CaseUnion Head, Nov to Dec 2026", logos=["mu"], more="caseunion",
                   r="Led Masters' Union's national case competition to 4,808 registrations from 272 colleges, including 19 IIMs and 8 IITs.",
                   a="Ran 7 competitions, built AI agents that automated custom outreach, and secured ₹5,47,800 in sponsorship and partner value from 6 partners.",
-                  c="86 teams reached a ₹5 lakh finale judged by leaders from Bain & Company, Jagriti Yatra, ISB, IITs and IIMs. The campaign drew 671,718 impressions.",
+                  c="86 teams reached a ₹5 lakh finale judged by leaders from Bain & Company, Jagriti Yatra, ISB, IITs and IIMs. It was also Masters' Union's first collaboration with Harvard, with Harvard Business Impact as content partner.",
                   proof=[("Event page on Unstop", "https://unstop.com/college-fests/caseunion-40-masters-union-school-of-business-519098")],
                   thumb=dict(src="assets/work/cu-event-cover.jpg", alt="CaseUnion 4.0 event banner: National Business Case Competition, finale 12 December 2026, prize pool 5 lakh rupees, with partner logos and their roles",
                              cap="Event creative with the finale date and partner roles")),
@@ -238,7 +238,8 @@ CASES = {
                 "4,808 registrations from 272 colleges, including 19 IIMs and 8 IITs.",
                 "7 competitions and 671,718 impressions.",
                 "₹5,47,800 in sponsorship and partner value from 6 partners.",
-                "86 teams at the 12 December finale."]),
+                "86 teams at the 12 December finale.",
+                "Masters' Union's first collaboration with Harvard, with Harvard Business Impact as content partner."]),
             dict(h="Speaking", p=[
                 "I was invited to speak about case competitions and careers at Ramaiah University's Arthabodha Economics Club (online, 30 Sep 2026) and at Fetch-a-thon 3.0 at Masters' Union (11 Oct 2026, as VP Careers)."],),
             dict(fig=dict(src="assets/work/fetchathon-speaker.jpg", alt="Fetch-a-thon 3.0 speaker poster: Sri Krishna, VP Careers, Masters' Union, 11 October 2026, 10 AM to 2 PM, Masters' Union Gurugram",
