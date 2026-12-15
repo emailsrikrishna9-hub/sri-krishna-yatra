@@ -1,5 +1,5 @@
 """All published copy for the Founder's Office portfolio, in RAC order (Result, Action, Context).
-Every sentence maps to a row in docs/CLAIMS.md. Change a result or add a proof asset here, then rebuild.
+Keep every figure in line with the current resume. Change a result or add a proof asset here, then rebuild.
 No em dashes: scripts/validate_world.py rejects them."""
 
 LINKS = dict(
@@ -10,16 +10,16 @@ LINKS = dict(
     ph_product="https://www.producthunt.com/products/resumefit-3",
     rf_live="https://resumefit-xrme.onrender.com/",
     unstop="https://unstop.com/college-fests/caseunion-40-masters-union-school-of-business-519098",
-    site="https://emailsrikrishna9-hub.github.io/sri-krishna-yatra/",
+    site="https://taakkrishna.in/",
 )
 
 HERO = dict(
     kicker="Sri Krishna Taak · Masters' Union, Gurugram",
     h1="I build the first version, bring people together, and move the work forward.",
-    sub="Looking for a Founder's Office internship, March to May 2027. Travelled all 28 states of India.",
+    sub="Open to internships and full-time roles in founder's office, consulting and strategy. Available immediately.",
     entries=[
         dict(go=2, n="₹12,000 Cr", k="scheme rollout"),
-        dict(go=7, n="₹4L + ₹3L", k="sponsorship secured"),
+        dict(go=7, n="4,808", k="CaseUnion registrations"),
         dict(go=6, n="1st Prize", k="for Saathi"),
     ],
     photos=[
@@ -46,8 +46,8 @@ ALLWORK = dict(
             ("", "Soft Launch", "Co-built commerce operation, \u20b91 lakh+ team revenue", "Venture", 4),
         ]),
         ("Led and organised", [
-            ("mu", "CaseUnion 4.0", "Built outreach agents; secured \u20b94L sponsorship + \u20b93L in kind", "2026", 7),
-            ("mu", "Careers Club", "13 career clubs report to me", "2026", 7),
+            ("mu", "CaseUnion 4.0", "Led to 4,808 registrations from 272 colleges", "2026", 7),
+            ("mu", "Careers Club", "35+ events, 4,000+ participants across 13 clubs", "2026", 7),
             ("ted", "TEDxIIS", "First TEDx at the institute, 250+ attendees", "2023", 2),
             ("iitgn", "Prompt2Profit", "Co-hosted hackathons at IIT Gandhinagar, NIT Warangal, SVNIT", "2026", 4),
             ("aiesec", "AIESEC", "10+ exchange approvals, Best Team Leader", "2023 to 24", 2),
@@ -153,7 +153,7 @@ CHAPTERS = [
                   src="Source: résumé"),
              dict(name="Bharat Builders Prize", when="Growth team", logos=["mu"],
                   r="Served on the growth team for a national AI competition.",
-                  a="Designed strategies for organising hackathons.",
+                  a="Designed hackathon strategy, and brought internships and live industry projects to campus with companies including Modi Industries and Fetch.ai.",
                   c="A role in the Masters' Union Director's Office. The ₹10 lakh was the winner's prize, not mine.",
                   src="Source: résumé"),
              dict(name="Jagriti Yatra", when="2023 to 2026", logos=["jagriti"], thumb=dict(src="assets/work/jagriti-train.jpg", alt="Sri Krishna Taak holding the Indian flag beside the Jagriti Yatra train", cap="Beside the Jagriti Yatra train"),
@@ -192,17 +192,17 @@ CHAPTERS = [
 
     dict(id="caseunion", n=7, label="CaseUnion and Careers Club", year="2026", board="CASEUNION 4.0", sub="MASTERS' UNION", country="IN", mon="indiagate", logos=["mu"], biome=7,
          title="CaseUnion and the career clubs", stamp=("CU", "NOV 26"), items=[
-             dict(name="CaseUnion 4.0", when="Nov 2026, finale 12 Dec", logos=["mu"], more="caseunion",
-                  r="Individually secured ₹4 lakh in sponsorship and ₹3 lakh in kind for CaseUnion 4.0.",
-                  a="Built AI agents on Muse that automated custom outreach, and used the same method to drive registrations from all 22 IIMs, 15 IITs, 18 NITs and 600+ other colleges.",
-                  c="3,800+ registrations by 23 November 2026, and Masters' Union's first collaboration with Harvard (as content partner). As VP Careers, I also coordinated clubs and campus teams.",
+             dict(name="CaseUnion 4.0", when="CaseUnion Head, Nov to Dec 2026", logos=["mu"], more="caseunion",
+                  r="Led Masters' Union's national case competition to 4,808 registrations from 272 colleges, including 19 IIMs and 8 IITs.",
+                  a="Ran 7 competitions, built AI agents that automated custom outreach, and secured ₹5,47,800 in sponsorship and partner value from 6 partners.",
+                  c="86 teams reached a ₹5 lakh finale judged by leaders from Bain & Company, Jagriti Yatra, ISB, IITs and IIMs. The campaign drew 671,718 impressions.",
                   proof=[("Event page on Unstop", "https://unstop.com/college-fests/caseunion-40-masters-union-school-of-business-519098")],
                   thumb=dict(src="assets/work/cu-event-cover.jpg", alt="CaseUnion 4.0 event banner: National Business Case Competition, finale 12 December 2026, prize pool 5 lakh rupees, with partner logos and their roles",
                              cap="Event creative with the finale date and partner roles")),
              dict(name="Careers Club", when="Elected VP, 2026", logos=["mu"],
                   r="13 Masters' Union career clubs report to me, and I manage them.",
                   a="As elected VP, Careers, I lead the Consulting, Marketing, CommerceX, Product Management, AI, FinTech and other career clubs.",
-                  c="40 events in 5 months on a ₹25 lakh budget, including three full-day hackathons.",
+                  c="35+ events in 5 months on a ₹25 lakh budget, including 3 full-day hackathons and a podcast, with 4,000+ participants and 400,000+ impressions.",
                   src="Source: résumé"),
              dict(name="8X hackathon", when="30 Aug 2026", logos=["mu"],
                   r="Organised a one-day mobile app hackathon with 8X, a London-based company.",
@@ -211,10 +211,10 @@ CHAPTERS = [
                   src="Source: my own account"),
          ]),
 
-    dict(id="contact", n=8, label="Next stop", year="Mar to May 2027", board="NEXT STOP", sub="A PROBLEM TO MOVE", country="IN", mon="sunrise", logos=[], biome=8,
-         title="Bring me an unclear problem", stamp=("GO", "2027"), contact=True, items=[
-             dict(name="Founder's Office internship", when="March to May 2027", logos=[],
-                  r="I am looking for a Founder's Office internship, March to May 2027.",
+    dict(id="contact", n=8, label="Next stop", year="Available now", board="NEXT STOP", sub="A PROBLEM TO MOVE", country="IN", mon="sunrise", logos=[], biome=8,
+         title="Bring me an unclear problem", stamp=("GO", "NOW"), contact=True, items=[
+             dict(name="Internship or full-time role", when="Available immediately", logos=[],
+                  r="I am looking for an internship or full-time role in a founder's office, consulting or strategy team, and can start immediately.",
                   a="I would like to own one unclear problem and move it forward with your team.",
                   c="If you are hiring, or have a problem like that, send me the problem and a time that suits you."),
          ]),
@@ -225,27 +225,26 @@ CHAPTERS = [
 CASES = {
     "caseunion": dict(
         title="CaseUnion 4.0: a national case competition",
-        meta=[("Role", "VP Careers"), ("Where", "Masters' Union, Gurugram"), ("Dates", "Festival 15 Nov to 14 Dec 2026; finale 12 Dec")],
-        lead="I built AI outreach agents and used them to win sponsors and drive registrations. CaseUnion 4.0 had 3,800+ registrations by 23 November 2026, a dated snapshot, not a final outcome.",
+        meta=[("Role", "CaseUnion Head and VP Careers"), ("Where", "Masters' Union, Gurugram"), ("Dates", "Nov to Dec 2026; finale 12 Dec")],
+        lead="I led CaseUnion 4.0, Masters' Union's national case competition, from first outreach to finale: 4,808 registrations, 272 colleges, 7 competitions and 86 teams at the final.",
         blocks=[
-            dict(fig=dict(src="assets/work/cu-entries-strip.jpg", alt="Crop of the CaseUnion 24 Hours Left creative: 3,800+ entries from IIMs, IITs and NITs, with Aerostar Helmets as co-powering sponsor, Harvard Business Impact as content partner, and Thinking Spree, Jagriti Yatra and Ditto by Finshots as case partners",
-                          cap="Crop of the 23 Nov 2026 event creative. The partner labels are the creative's own.")),
             dict(h="What I did", p=[
-                "The problem: the competition needed sponsors and entries from campuses across India, and writing to each person by hand was too slow.",
-                "What I did, individually: I built AI agents on Muse that automated custom outreach, with each message written for the person receiving it.",
-                "Sponsors: I secured ₹4 lakh in sponsorship and ₹3 lakh in kind.",
-                "Campuses: I used the same method to drive registrations. Entries came from all 22 IIMs, 15 IITs, 18 NITs and 600+ other colleges.",
-                "As VP Careers, I also coordinated student clubs and campus teams. The creative lists me as the registration contact, as CaseUnion Head and VP Careers."]),
-            dict(h="What the figures are", ul=[
-                "3,800+ is the entry count on the event creative of 23 Nov 2026. The Unstop event page showed 4,745 registrations when I read it on 25 Nov 2026, after registrations closed on 23 Nov. Both are snapshots; the finale is on 12 Dec.",
-                "₹4 lakh in sponsorship and ₹3 lakh in kind are the amounts I secured across partners, as I state them. They are separate from the ₹5 lakh, which is the festival's prize pool and not mine.",
-                "Harvard Business Impact is labelled as content partner on the creative. It is not a title partnership. I describe it as the school's first collaboration with Harvard; other partner roles are as the creative labels them."]),
+                "The problem: we needed sponsors and entries from campuses across India, and writing to each person by hand was too slow.",
+                "My approach: I built AI agents on Muse that automated outreach, with each message written for the person receiving it.",
+                "Sponsors: I secured ₹5,47,800 in sponsorship and partner value from 6 partners.",
+                "Campuses: I used the same method to drive registrations, and coordinated student clubs and campus teams.",
+                "Finale: 86 teams competed for a ₹5 lakh prize pool, judged by leaders from Bain & Company, Jagriti Yatra, ISB, IITs and IIMs."]),
+            dict(h="Results", ul=[
+                "4,808 registrations from 272 colleges, including 19 IIMs and 8 IITs.",
+                "7 competitions and 671,718 impressions.",
+                "₹5,47,800 in sponsorship and partner value from 6 partners.",
+                "86 teams at the 12 December finale."]),
             dict(h="Speaking", p=[
                 "I was invited to speak about case competitions and careers at Ramaiah University's Arthabodha Economics Club (online, 30 Sep 2026) and at Fetch-a-thon 3.0 at Masters' Union (11 Oct 2026, as VP Careers)."],),
             dict(fig=dict(src="assets/work/fetchathon-speaker.jpg", alt="Fetch-a-thon 3.0 speaker poster: Sri Krishna, VP Careers, Masters' Union, 11 October 2026, 10 AM to 2 PM, Masters' Union Gurugram",
                           cap="Fetch-a-thon 3.0 speaker poster, 11 Oct 2026")),
-            dict(h="Separate from CaseUnion", p=[
-                "As elected Vice President, Careers, my term covered 40 events in 5 months across 13 clubs on a ₹25 lakh budget, including three full-day hackathons (two on AI) and 400,000+ impressions. These are club figures from my résumé, not part of the CaseUnion count and not a personal result."]),
+            dict(h="Careers Club", p=[
+                "As elected Vice President, Careers, I organised 35+ events in 5 months across 13 clubs on a ₹25 lakh budget, including 3 full-day hackathons and a podcast. They drew 4,000+ participants and 400,000+ impressions."]),
         ],
         proof=[("Event page on Unstop", "https://unstop.com/college-fests/caseunion-40-masters-union-school-of-business-519098")],
     ),

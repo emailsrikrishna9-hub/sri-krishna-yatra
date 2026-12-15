@@ -12,7 +12,7 @@ E = html.escape
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "world" / "dist"
 NAME = "Sri Krishna Taak"
-TITLE = "Sri Krishna Taak | Founder's Office internship, March to May 2027"
+TITLE = "Sri Krishna Taak | Founder's office, consulting and strategy"
 DESC = ("Sri Krishna Taak builds the first version, brings people together and moves the work forward: "
         "ResumeFit, CaseUnion 4.0, field work from Cairo to Rajasthan. A train journey through the work.")
 N = len(CHAPTERS)
