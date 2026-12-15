@@ -197,8 +197,8 @@ CHAPTERS = [
                   a="Ran 7 competitions, built AI agents that automated custom outreach, and secured ₹5,47,800 in sponsorship and partner value from 6 partners.",
                   c="86 teams reached a ₹5 lakh finale judged by leaders from Bain & Company, Jagriti Yatra, ISB, IITs and IIMs. It was also Masters' Union's first collaboration with Harvard, with Harvard Business Impact as content partner.",
                   proof=[("Event page on Unstop", "https://unstop.com/college-fests/caseunion-40-masters-union-school-of-business-519098")],
-                  thumb=dict(src="assets/work/cu-event-cover.jpg", alt="CaseUnion 4.0 event banner: National Business Case Competition, finale 12 December 2026, prize pool 5 lakh rupees, with partner logos and their roles",
-                             cap="Event creative with the finale date and partner roles")),
+                  thumb=dict(src="assets/work/cu-thumb.jpg", alt="CaseUnion 4.0 logo and puzzle artwork",
+                             cap="CaseUnion 4.0, Masters' Union")),
              dict(name="Careers Club", when="Elected VP, 2026", logos=["mu"],
                   r="13 Masters' Union career clubs report to me, and I manage them.",
                   a="As elected VP, Careers, I lead the Consulting, Marketing, CommerceX, Product Management, AI, FinTech and other career clubs.",
@@ -228,6 +228,8 @@ CASES = {
         meta=[("Role", "CaseUnion Head and VP Careers"), ("Where", "Masters' Union, Gurugram"), ("Dates", "Nov to Dec 2026; finale 12 Dec")],
         lead="I led CaseUnion 4.0, Masters' Union's national case competition, from first outreach to finale: 4,808 registrations, 272 colleges, 7 competitions and 86 teams at the final.",
         blocks=[
+            dict(fig=dict(src="assets/work/cu-event-cover.jpg", alt="CaseUnion 4.0 banner: National Business Case Competition, finale 12 December 2026, prize pool 5 lakh rupees, co-powered by Aerostar Helmets, Harvard Business Impact as content provider, case partners Thinking Spree, Jagriti Yatra and Ditto by Finshots",
+                          cap="The event banner, with partners and their roles")),
             dict(h="What I did", p=[
                 "The problem: we needed sponsors and entries from campuses across India, and writing to each person by hand was too slow.",
                 "My approach: I built AI agents on Muse that automated outreach, with each message written for the person receiving it.",
