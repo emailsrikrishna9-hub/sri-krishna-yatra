@@ -417,21 +417,21 @@
   D.chapters.forEach(function (ch, i) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-go', i); b.setAttribute('aria-label', 'Go to ' + (i ? ch.label : 'the start')); b.title = i ? ch.label : 'Start'; dots.appendChild(b); });
   pcount.parentNode.insertBefore(dots, pcount.nextSibling);
   /* a card with several experiences: each gesture opens the next one, and the train leaves after the last */
-  var enterAtEnd = false, enterExp = 0;
+  var enterAtEnd = false;
   function expList() { return card.querySelectorAll('.items > .item'); }
   function openIndex(all) { for (var i = 0; i < all.length; i++) if (all[i].classList.contains('open')) return i; return 0; }
   function showExp(k) {
     var all = expList(); if (!all[k]) return;
     for (var i = 0; i < all.length; i++) { var on = i === k; all[i].classList.toggle('open', on); all[i].querySelector('.ih').setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) all[i].classList.add('seen'); }
     var n = card.querySelector('.stepno'); if (n) n.textContent = 'Experience ' + (k + 1) + ' of ' + all.length + (k < all.length - 1 ? ' \u00b7 scroll for the next' : '');
-    card.scrollTop = 0;
+    card.scrollTop = k === 0 ? 0 : Math.max(0, all[k].offsetTop - 8);
   }
   function step(dir) {
     if (moving || sheetOpen) return;
     var all = expList();
     if (all.length > 1) {
       var k = openIndex(all) + dir;
-      if (k >= 0 && k < all.length) { showExp(k); live.textContent = all[k].querySelector('.ih').textContent + ', experience ' + (k + 1) + ' of ' + all.length + '.'; return; }
+      if (k >= 0 && k < all.length) { showExp(k); live.textContent = all[k].querySelector('.in').textContent + ', experience ' + (k + 1) + ' of ' + all.length + '.'; return; }
     }
     enterAtEnd = dir < 0;
     go(cur + dir);
@@ -447,8 +447,8 @@
       var t = document.getElementById('t-' + ch.id); card.innerHTML = t ? t.innerHTML : '';
       card.classList.toggle('right', i % 2 === 0); card.classList.toggle('wide', !!t && ch.id === 'contact');
       var all = expList();
-      if (all.length > 1) { showExp(enterAtEnd ? all.length - 1 : Math.min(enterExp, all.length - 1)); }
-      enterAtEnd = false; enterExp = 0; card.scrollTop = 0; void card.offsetWidth; card.classList.add('show');
+      if (all.length > 1) { var no = document.createElement('p'); no.className = 'stepno mono'; var list = card.querySelector('.items'); list.parentNode.insertBefore(no, list); showExp(enterAtEnd ? all.length - 1 : 0); }
+      enterAtEnd = false; card.scrollTop = 0; void card.offsetWidth; card.classList.add('show');
     }
     pcount.textContent = i === 0 ? 'Start' : String(i).padStart(2, '0') + ' / ' + String(N - 1).padStart(2, '0') + ' ' + ch.label;
     setDisabled(bPrev, i === 0); setDisabled(bNext, i === N - 1);
@@ -489,7 +489,7 @@
     var t = e.target; if (!t.closest) return;
     var ih = t.closest('.ih'); if (ih) { showExp(Array.prototype.indexOf.call(expList(), ih.parentNode)); return; }
     var c = t.closest('[data-case]'); if (c) { e.preventDefault(); openCase(c.getAttribute('data-case'), c); return; }
-    var b = t.closest('[data-go]'); if (b && !plainEl.contains(b)) { e.preventDefault(); var viaIdx = !!b.closest('#index'); closeIndex(); if (!moving) enterExp = parseInt(b.getAttribute('data-exp') || '0', 10); open(parseInt(b.getAttribute('data-go'), 10), viaIdx); }
+    var b = t.closest('[data-go]'); if (b && !plainEl.contains(b)) { e.preventDefault(); var viaIdx = !!b.closest('#index'); closeIndex(); open(parseInt(b.getAttribute('data-go'), 10), viaIdx); }
   });
 
   /* a tall card scrolls itself first; the train only moves from its top or bottom edge */

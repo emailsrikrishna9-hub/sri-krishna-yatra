@@ -48,13 +48,8 @@ def board_html():
         tiles = []
         for logo, name, did, when, go in rows:
             mark = logo_tile(logo) if logo else f'<span class="lg tx" aria-hidden="true">{E(name[0])}</span>'
-            names = [i["name"] for i in CHAPTERS[go].get("items", [])]
-            key = {"HPAIR, Harvard": "HPAIR Impact Challenge", "AIESEC": "AIESEC Ahmedabad", "Icon Creations, Cairo": "Icon Creations"}.get(name, name)
-            inner = f'<span><b>{E(name)}</b><span class="wd">{E(did)}</span></span>'
-            # a tile is a button only when its stop really shows that work
-            tile = (f'<button type="button" class="wt" data-go="{go}" data-exp="{names.index(key)}">{inner}</button>' if key in names
-                    else f'<div class="wt still">{inner}</div>')
-            tiles.append(f'<li class="wl">{mark}{tile}</li>')
+            tiles.append(f'<li class="wl">{mark}<button type="button" class="wt" data-go="{go}"><span><b>{E(name)}</b>'
+                         f'<span class="wd">{E(did)}</span><small class="mono">{E(when)}</small></span></button></li>')
         groups.append(f'<section class="wg"><h3 class="mono">{E(title)}</h3><ul>{"".join(tiles)}</ul></section>')
     also = "".join(logo_tile(k) for k in ALLWORK["also"])
     return (f'<p class="wnote">{E(ALLWORK["note"])}</p><div class="board">{"".join(groups)}</div>'
@@ -74,41 +69,58 @@ def figure(f, cls=""):
             f'<figcaption>{E(f["cap"])}</figcaption></figure>')
 
 
+def rac(it):
+    return '<dl class="rac">' + "".join(f'<div><dt>{lab}</dt><dd>{E(it[k])}</dd></div>' for lab, k in LABELS) + "</dl>"
+
+
 def item_body(it, fallback=False):
-    """One picture, one big line, one sentence. Detail sits behind a button."""
-    out = []
+    out = [rac(it)]
     if it.get("thumb"):
         t = it["thumb"]
-        out.append(f'<img class="shot" src="{E(t["src"])}" alt="{E(t["alt"])}" decoding="async"{"" if not fallback else " loading=lazy"}>')
-    out.append((f'<p class="big">{E(it["big"])}</p>' if it["big"] else "") + f'<p class="one">{E(it["one"])}</p>')
-    acts = ""
-    if it.get("more") and not fallback:
-        acts += f'<button type="button" class="btn big" data-case="{E(it["more"])}">How I did it</button>'
+        out.append(f'<figure class="thumb"><img src="{E(t["src"])}" alt="{E(t["alt"])}" width="132" height="92" decoding="async"{"" if not fallback else " loading=lazy"}><figcaption>{E(t["cap"])}</figcaption></figure>')
+    tail = ""
+    if it.get("quote"):
+        q = it["quote"]
+        qlink = (f' <a href="{E(q["url"])}" target="_blank" rel="noopener">LinkedIn recommendation<span class="sr"> (opens in a new tab)</span></a>' if q.get("url") else "")
+        tail += (f'<figure class="quote"><blockquote>&ldquo;{E(q["text"])}&rdquo;</blockquote>'
+                 f'<figcaption><b>{E(q["name"])}</b> {E(q["role"])}{qlink}</figcaption></figure>')
+    if it.get("proof"):
+        tail += '<ul class="proof">' + "".join(link(l, h) for l, h in it["proof"]) + "</ul>"
+    if it.get("src"):
+        tail += f'<p class="src">{E(it["src"])}</p>'
     if it.get("letter") and not fallback:
-        acts += f'<button type="button" class="btn big" data-case="letter-{E(it["letter"]["id"])}">{E(it["letter"]["btn"])}</button>'
-    if it.get("proof") and (fallback or not it.get("more")):
-        acts += "".join(f'<a class="btn" href="{E(h)}" target="_blank" rel="noopener">{E(l)}</a>' for l, h in it["proof"])
-    if acts:
-        out.append(f'<p class="cact">{acts}</p>')
+        tail += f'<p class="cact"><button type="button" class="btn big" data-case="letter-{E(it["letter"]["id"])}">{E(it["letter"]["btn"])}</button></p>'
+    if it.get("more") and not fallback:
+        tail += f'<p class="cact"><button type="button" class="btn big" data-case="{E(it["more"])}">More detail</button></p>'
+    out.append(f'<div class="cmeta">{tail}</div>')
     return "".join(out)
 
 
 def card_html(ch):
+    a, b = ch["stamp"]
     items = ch["items"]
-    head = f'<h2 class="ctitle" tabindex="-1">{E(ch["title"])} <span>{E(ch["year"])}</span></h2>'
+    head = (f'<header class="chead"><p class="kicker mono">{ch["n"]:02d} · {E(ch["label"])} · {E(ch["year"])}</p>'
+            f'<span class="stamp" aria-hidden="true"><b>{E(a)}</b><i>{E(b)}</i></span></header>'
+            f'<h2 class="ctitle" tabindex="-1">{E(ch["title"])}</h2>')
     if ch.get("contact"):
         it = items[0]
         links = (f'<li><a class="chip big" href="mailto:{E(LINKS["email"])}">Email me</a></li>' + link("LinkedIn", LINKS["linkedin"]) +
                  link("GitHub", LINKS["github"]) + link("Product Hunt", LINKS["ph_profile"]))
-        return (head + f'<div class="item open"><p class="one">{E(it["one"])}</p></div><ul class="proof">{links}</ul>'
+        return (head + f'<div class="item open"><p class="lede">{E(it["r"])} {E(it["a"])}</p></div><ul class="proof">{links}</ul>'
                 f'<h3 class="wtitle">{E(ALLWORK["title"])}</h3>' + board_html())
     if len(items) == 1:
-        return head + f'<div class="item open">{item_body(items[0])}</div>'
+        it = items[0]
+        logos = "".join(logo_tile(k) for k in it.get("logos", []))
+        top = f'<p class="iwhen mono">{E(it["when"])}</p>' + (f'<div class="logos">{logos}</div>' if logos else "")
+        return head + f'<div class="item open">{top}{item_body(it)}</div>'
     parts = []
     for i, it in enumerate(items):
+        logos = "".join(logo_tile(k) for k in it.get("logos", []))
         op = i == 0
-        parts.append(f'<div class="item{" open" if op else ""}"><button type="button" class="ih" aria-expanded="{"true" if op else "false"}">{E(it["name"])}</button>'
-                     f'<div class="ib"><p class="who">{E(it["name"])}</p>{item_body(it)}</div></div>')
+        parts.append(
+            f'<div class="item{" open" if op else ""}{" haslg" if logos else ""}">' + (f'<span class="hlg">{logos}</span>' if logos else "") + f'<button type="button" class="ih" aria-expanded="{"true" if op else "false"}">'
+            f'<span class="in">{E(it["name"])}</span><span class="iw mono">{E(it["when"])}</span></button>'
+            f'<div class="ib">{item_body(it)}</div></div>')
     return head + '<div class="items">' + "".join(parts) + "</div>"
 
 
@@ -135,18 +147,17 @@ def case_html(cid, prefix):
 
 
 def letters():
-    return [dict(it["letter"], quote=it.get("quote")) for c in CHAPTERS for it in c.get("items", []) if it.get("letter")]
+    return [it["letter"] for c in CHAPTERS for it in c.get("items", []) if it.get("letter")]
 
 
 def letter_html(l):
     return (f'<article class="case letter"><header><p class="mono">Proof</p><h2 class="cs-title" tabindex="-1">{E(l["title"])}</h2></header>'
-            f'<p>{E(l["cap"])}</p><figure><img src="assets/proof/{E(l["id"])}.jpg" alt="{E(l["title"])}"></figure>' +
-            (f'<figure class="quote"><blockquote>&ldquo;{E(l["quote"]["text"])}&rdquo;</blockquote><figcaption><b>{E(l["quote"]["name"])}</b> {E(l["quote"]["role"])}</figcaption></figure>' if l.get("quote") else "") + '</article>')
+            f'<p>{E(l["cap"])}</p><figure><img src="assets/proof/{E(l["id"])}.jpg" alt="{E(l["title"])}"></figure></article>')
 
 
 def hero_html():
-    pics = "".join(f'<li><button type="button" class="hpic" data-go="{p["go"]}" data-exp="{p.get("exp", 0)}"><img src="{E(p["src"])}" alt="{E(p["alt"])}" style="object-position:{E(p["pos"])}"><span>{E(p["cap"])}</span></button></li>' for p in HERO["photos"])
-    nums = "".join(f'<li><button type="button" class="hnum" data-go="{e["go"]}" data-exp="{e.get("exp", 0)}"><b>{E(e["n"])}</b> {E(e["k"])}</button></li>' for e in HERO["entries"])
+    pics = "".join(f'<li><button type="button" class="hpic" data-go="{p["go"]}"><img src="{E(p["src"])}" alt="{E(p["alt"])}" style="object-position:{E(p["pos"])}"><span>{E(p["cap"])}</span></button></li>' for p in HERO["photos"])
+    nums = "".join(f'<li><button type="button" class="hnum" data-go="{e["go"]}"><b>{E(e["n"])}</b> {E(e["k"])}</button></li>' for e in HERO["entries"])
     return f"""<div class="h-in">
       <p class="mono h-k">{E(HERO['kicker'])}</p>
       <h1 class="h-h1">{E(HERO['h1'])}</h1>
@@ -197,7 +208,7 @@ def main():
 <meta property="og:type" content="website"><meta property="og:site_name" content="{E(NAME)}">
 <meta property="og:title" content="{E(TITLE)}"><meta property="og:description" content="{E(DESC)}">
 <meta property="og:url" content="{E(LINKS['site'])}"><meta property="og:image" content="{E(LINKS['site'])}assets/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sri Krishna Taak: I start things and get people to show up, with a train on a rail line">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sri Krishna Taak: I build the first version, bring people together, and move the work forward, with a train on a rail line">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(TITLE)}"><meta name="twitter:description" content="{E(DESC)}"><meta name="twitter:image" content="{E(LINKS['site'])}assets/og.png">
 <link rel="preload" href="assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
