@@ -15,19 +15,19 @@ LINKS = dict(
 
 HERO = dict(
     kicker="Sri Krishna Taak · Masters' Union, Gurugram",
-    h1="I build the first version, bring people together, and move the work forward.",
-    sub="Open to internships and full-time roles in founder's office, consulting and strategy. Available immediately.",
+    h1="I start things and get people to show up.",
+    sub="Looking for a founder's office, consulting or strategy role. I can start now.",
     entries=[
-        dict(go=2, n="₹12,000 Cr", k="scheme rollout"),
-        dict(go=7, n="4,808", k="CaseUnion registrations"),
-        dict(go=6, n="1st Prize", k="for Saathi"),
+        dict(go=6, n="1st of 3,097", k="in a national logo contest"),
+        dict(go=7, n="659", k="colleges at CaseUnion"),
+        dict(go=3, exp=2, n="15 years", k="of data at NITI Aayog"),
     ],
     photos=[
         dict(go=4, src="assets/img/hbs-harvard-business-school.jpg", pos="50% 38%", cap="Harvard, HPAIR 2025",
              alt="Sri Krishna Taak standing behind the Harvard Business School sign"),
         dict(go=3, src="assets/work/iccg5-podium.jpg", pos="0% 44%", cap="Speaking at IIM Ahmedabad",
              alt="Sri Krishna Taak speaking at the podium of the ICCG 5 conference at IIM Ahmedabad, January 2025"),
-        dict(go=4, src="assets/work/jagriti-train.jpg", pos="50% 12%", cap="On Jagriti Yatra",
+        dict(go=4, exp=1, src="assets/work/jagriti-train.jpg", pos="50% 12%", cap="On Jagriti Yatra",
              alt="Sri Krishna Taak holding the Indian flag beside the Jagriti Yatra train"),
     ],
     start=dict(go=1, label="Start in Cairo"),
@@ -46,7 +46,7 @@ ALLWORK = dict(
             ("", "Soft Launch", "Co-built commerce operation, \u20b91 lakh+ team revenue", "Venture", 4),
         ]),
         ("Led and organised", [
-            ("mu", "CaseUnion 4.0", "Led to 4,808 registrations from 272 colleges", "2026", 7),
+            ("mu", "CaseUnion 4.0", "4,800+ registrations from 659 colleges", "2026", 7),
             ("mu", "Careers Club", "35+ events, 4,000+ participants across 13 clubs", "2026", 7),
             ("ted", "TEDxIIS", "First TEDx at the institute, 250+ attendees", "2023", 2),
             ("iitgn", "Prompt2Profit", "Co-hosted hackathons at IIT Gandhinagar, NIT Warangal, SVNIT", "2026", 4),
@@ -64,6 +64,7 @@ ALLWORK = dict(
             ("icon", "Icon Creations, Cairo", "Top-performing intern", "2023", 1),
             ("harvard", "HPAIR, Harvard", "Won Round 1 of the Impact Challenge", "2025", 4),
             ("jagriti", "Jagriti Yatra", "Yatri, then ambassador, then selection committee; hosted its founder on a podcast", "2023 to 2026", 4),
+            ("", "BIS@80 logo competition", "1st of 3,097 entries, on MyGov", "2026", 6),
             ("iift", "The Policy Gazette, IIFT Delhi", "3rd place", "2026", 4),
         ]),
     ],
@@ -179,8 +180,11 @@ CHAPTERS = [
                              cap="ResumeFit home page, captured 24 Nov 2026")),
          ]),
 
-    dict(id="saathi", n=6, label="Saathi", year="2026", board="SAATHI", sub="PROTOTYPE", country="IN", mon="temple", logos=[], biome=2,
+    dict(id="saathi", n=6, label="First prizes", year="2026", board="1ST PRIZE", sub="BIS AND SAATHI", country="IN", mon="temple", logos=[], biome=2,
          title="Saathi: First Prize at Tetr LaunchLab", stamp=("SA", "2026"), items=[
+             dict(name="BIS@80 logo competition", when="MyGov, Nov 2026", logos=[],
+                  r="1st of 3,097 entries in the BIS@80 Commemorative Logo Design Competition.", a="", c="",
+                  proof=[("See the MyGov announcement", "https://blog.mygov.in/winner-announcement-for-bis-80-commemorative-logo-design-competition-2026/")]),
              dict(name="Saathi", when="Prototype, 2026", logos=[],
                   r="Won First Prize at Tetr LaunchLab, a 3-day startup sprint, with a working Saathi prototype and a US$300 cash prize.",
                   a="Prototyped a way for families to organize healthcare documents and care information.",
@@ -193,7 +197,7 @@ CHAPTERS = [
     dict(id="caseunion", n=7, label="CaseUnion and Careers Club", year="2026", board="CASEUNION 4.0", sub="MASTERS' UNION", country="IN", mon="indiagate", logos=["mu"], biome=7,
          title="CaseUnion and the career clubs", stamp=("CU", "NOV 26"), items=[
              dict(name="CaseUnion 4.0", when="CaseUnion Head, Nov to Dec 2026", logos=["mu"], more="caseunion",
-                  r="4,808 registrations from 272 colleges, including 19 IIMs and 8 IITs.",
+                  r="4,800+ registrations from 659 colleges, including 19 IIMs and 8 IITs.",
                   a="Led 7 competitions, built AI outreach agents, and secured ₹5,47,800 in sponsorship and partner value.",
                   c="86 finalist teams, judged by leaders from Bain, ISB, IITs and IIMs. Masters' Union's first Harvard collaboration, with Harvard Business Impact.",
                   proof=[("Event page on Unstop", "https://unstop.com/college-fests/caseunion-40-masters-union-school-of-business-519098")],
@@ -225,20 +229,20 @@ CHAPTERS = [
 CASES = {
     "caseunion": dict(
         title="CaseUnion 4.0: a national case competition",
-        meta=[("Role", "CaseUnion Head and VP Careers"), ("Where", "Masters' Union, Gurugram"), ("Dates", "Nov to Dec 2026; finale 12 Dec")],
+        meta=[("Role", "CaseUnion Head and VP Careers"), ("Where", "Masters' Union, Gurugram"), ("When", "2026; finale 12 Dec")],
         lead="I led Masters' Union's national case competition from first outreach to finale.",
         blocks=[
             dict(fig=dict(src="assets/work/cu-event-cover.jpg", alt="CaseUnion 4.0 banner: National Business Case Competition, finale 12 December 2026, prize pool 5 lakh rupees, co-powered by Aerostar Helmets, Harvard Business Impact as content provider, case partners Thinking Spree, Jagriti Yatra and Ditto by Finshots",
                           cap="The event banner, with partners and their roles")),
             dict(h="Results", ul=[
-                "4,808 registrations from 272 colleges, including 19 IIMs and 8 IITs.",
+                "4,800+ registrations from 659 colleges, including 19 IIMs and 8 IITs.",
                 "7 competitions and 671,718 impressions.",
                 "₹5,47,800 in sponsorship and partner value from 6 partners.",
                 "86 teams in a ₹5 lakh finale, judged by leaders from Bain & Company, Jagriti Yatra, ISB, IITs and IIMs.",
                 "Masters' Union's first collaboration with Harvard, with Harvard Business Impact as content partner."]),
             dict(h="How I did it", ul=[
                 "The problem: we needed sponsors and entries from across India, and writing to each person by hand was too slow.",
-                "The fix: I built AI agents on Muse that wrote and sent a custom message to each person.",
+                "The fix: I built AI agents on Muse that helped us send each person a custom message.",
                 "The team: I coordinated student clubs and campus teams to drive registrations."]),
             dict(h="Speaking", p=[
                 "I was invited to speak about case competitions and careers at Ramaiah University's Arthabodha Economics Club (online, 30 Sep 2026) and at Fetch-a-thon 3.0 at Masters' Union (11 Oct 2026, as VP Careers)."],),
@@ -274,3 +278,36 @@ CASES = {
         proof=[("Open ResumeFit (first load may take up to a minute)", "https://resumefit-xrme.onrender.com/"), ("Product Hunt listing", "https://www.producthunt.com/products/resumefit-3")],
     ),
 }
+
+
+# What a visitor reads at each stop: one big line and one short sentence (25 words at most). Everything else sits behind a button.
+# At most three experiences per stop. The rest are on the board at the last stop.
+TITLES = {"icon-creations": "Cairo", "campus-government": "Government and campus", "field-research": "In the field", "competing": "Harvard and after",
+          "resumefit": "ResumeFit", "saathi": "Two first prizes", "caseunion": "CaseUnion and Careers Club", "contact": "Let's talk"}
+SHORT = {
+    "Icon Creations": ("Top-performing intern", "Six paid weeks writing content for BMW and KIA. It was my first job abroad."),
+    "Collector's Office": ("A \u20b912,000 crore scheme, one district", "I helped with the rollout: 50 field visits and 4 public grievance sessions."),
+    "TEDxIIS": ("My college's first TEDx", "I got the licence and led a team of 30. More than 250 people came."),
+    "AIESEC Ahmedabad": ("Best Team Leader", "I recruited and trained members, and helped get 10+ exchanges approved."),
+    "Shodh Yatra": ("140 km, 12 villages", "I planned the route and stays, and worked with police and district officials."),
+    "Akshaya Patra": ("\u20b920+ crore of assets checked", "I verified 700+ assets in a month and proposed a QR system to track them."),
+    "NITI Aayog": ("Why do pulse prices swing?", "I studied 15 years of data and recommended a steadier trade policy."),
+    "HPAIR Impact Challenge": ("Won Round 1 at Harvard", "My finance model was for slum schools in Nairobi. Participants came from 40+ countries."),
+    "Jagriti Yatra": ("From passenger to selection committee", "Four years with the same train journey. This year I hosted its founder on a podcast."),
+    "Soft Launch": ("\u20b91 lakh+ in team sales", "Six of us sold wall art, perfume and drones online."),
+    "ResumeFit": ("A r\u00e9sum\u00e9 tool that can't make things up", "It rejects any claim it can't trace back to you. I built it with Claude and have since left the project."),
+    "BIS@80 logo competition": ("1st of 3,097 entries", "I won the Government of India's logo contest for 80 years of the Bureau of Indian Standards, and its \u20b91 lakh prize."),
+    "Saathi": ("1st Prize in a 3-day sprint", "A prototype that helps families organise healthcare documents. I have since left the project."),
+    "CaseUnion 4.0": ("659 colleges signed up", "I led the team behind 4,800+ registrations, 86 finalist teams and 6 partners."),
+    "Careers Club": ("35+ events in 5 months", "More than 4,000 people took part. I lead the 13 clubs as elected VP."),
+    "Internship or full-time role": ("", "I'm looking for an internship or full-time role in a founder's office, consulting or strategy team. I can start now."),
+}
+for _c in CHAPTERS:
+    if _c["id"] in TITLES:
+        _c["title"] = TITLES[_c["id"]]
+        _c["label"] = TITLES[_c["id"]]
+    if _c.get("items"):
+        _c["items"] = [dict(i, big=SHORT[i["name"]][0], one=SHORT[i["name"]][1]) for i in _c["items"] if i["name"] in SHORT]
+        _c["items"].sort(key=lambda i: list(SHORT).index(i["name"]))
+        for i in _c["items"]:
+            assert len(i["one"].split()) <= 25, i["name"]
