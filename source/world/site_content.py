@@ -199,7 +199,7 @@ CHAPTERS = [
              dict(name="CaseUnion 4.0", when="CaseUnion Head, Nov to Dec 2026", logos=["mu"], more="caseunion",
                   r="4,800+ registrations from 659 colleges, including 19 IIMs and 8 IITs.",
                   a="Led 7 competitions, built AI outreach agents, and secured ₹5,47,800 in sponsorship and partner value.",
-                  c="86 finalist teams, judged by leaders from Bain, ISB, IITs and IIMs. Masters' Union's first Harvard collaboration, with Harvard Business Impact.",
+                  c="86 finalist teams, with judges from Bain, Cvent, Ditto by Finshots and Thinking Spree. Masters' Union's first Harvard collaboration, with Harvard Business Impact.",
                   proof=[("Event page on Unstop", "https://unstop.com/college-fests/caseunion-40-masters-union-school-of-business-519098")],
                   thumb=dict(src="assets/work/cu-thumb.jpg", alt="CaseUnion 4.0 logo and puzzle artwork",
                              cap="CaseUnion 4.0, Masters' Union")),
@@ -238,7 +238,7 @@ CASES = {
                 "4,800+ registrations from 659 colleges, including 19 IIMs and 8 IITs.",
                 "7 competitions and 671,718 impressions.",
                 "₹5,47,800 in sponsorship and partner value from 6 partners.",
-                "86 teams in a ₹5 lakh finale, judged by leaders from Bain & Company, Jagriti Yatra, ISB, IITs and IIMs.",
+                "86 teams in a ₹5 lakh finale, with judges from Bain & Company, Cvent, Ditto by Finshots and Thinking Spree.",
                 "Masters' Union's first collaboration with Harvard, with Harvard Business Impact as content partner."]),
             dict(h="How I did it", ul=[
                 "The problem: we needed sponsors and entries from across India, and writing to each person by hand was too slow.",
