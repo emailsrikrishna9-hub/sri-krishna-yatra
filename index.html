@@ -93,7 +93,7 @@ dialog .h{position:sticky;top:0;z-index:2;background:var(--cream);display:flex;g
 .loop{padding:0}.loop li{list-style:none}.swing{margin:14px 0 22px}
 .demo label,.demo .lb{display:block;font-weight:800;margin:14px 0 6px}.demo .orig,.demo textarea{width:100%;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font:400 1.05rem/1.4 'Inter Tight',Arial,sans-serif;color:var(--ink)}.demo textarea{min-height:76px;resize:vertical}.demo .acts{margin:10px 0 14px}.demo output{display:block;padding:14px 16px;border-radius:12px;font-weight:800;background:var(--red);color:#fff}.demo output.ok{background:#0f6b43}
 
-@media (min-width:861px) and (max-height:899px){.shot.tall{display:none}}
+@media (min-width:861px) and (max-height:899px){.shot.tall{display:none}.card .cup img{height:96px}}
 @media (min-width:861px) and (max-height:800px){body{font-size:17px}.card{padding:18px 24px 20px}h2{margin:6px 0 12px}.rac>div{padding:8px 0}.rows li{padding:8px 0}.shot{height:112px!important}.you{padding:8px 14px;margin-top:10px}.card .acts{margin-top:10px}.hero{padding-top:82px}.pics{margin:16px 0 14px}.sky ul{gap:20px 14px}.sky .sub{margin-top:38px}}
 /* short laptop windows */
 @media (min-width:861px) and (max-height:720px){
@@ -115,6 +115,7 @@ h1{font-size:clamp(1.75rem,7.6vw,2.9rem);margin:8px 0 10px}.pics{gap:12px;margin
 @media (min-width:561px) and (max-width:860px){.card{max-width:680px;margin:0 auto}.big{grid-template-columns:repeat(4,auto)}.rac>div{grid-template-columns:5.9rem minmax(0,1fr)}.hero{padding-left:32px;padding-right:32px}.pics img{height:150px}}
 @media (max-width:560px){.ss{display:none}.qt{display:block}.say{display:block}.js .say figure:not(.on){display:none}.who button{padding:6px 8px;gap:8px;font-size:.86rem}.who img{width:38px;height:38px}.who b{font-size:.94rem}.sky ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 8px}.sky li{padding:11px 5px 10px;border-radius:20px}.sky li img,.sky li.open i{height:42px}.sky li b{font-size:.92rem}.sky li span{font-size:.86rem}.sky .sub{border-radius:18px}.hire{display:none}.rows li{grid-template-columns:minmax(0,1fr)}.rows li.w{grid-template-columns:62px minmax(0,1fr)}.rows li.w .btn{grid-column:2}.rows .btn{justify-self:start;margin-top:4px}.big.three span{font-size:.86rem}.big.three b{font-size:1.3rem}.bar{grid-template-columns:6.8em minmax(0,1fr) 2.9em;gap:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.cup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.cup img{display:block;width:100%;height:128px;object-fit:cover;border:2px solid var(--ink);border-radius:12px}.dlg-cup img{height:auto;aspect-ratio:3/2}
 </style>
 </head>
 <body>
@@ -138,7 +139,7 @@ h1{font-size:clamp(1.75rem,7.6vw,2.9rem);margin:8px 0 10px}.pics{gap:12px;margin
   <img class="clg" src="img/logos/mu.jpg" alt="Masters' Union">
   <p class="mono">Own a big project: CaseUnion 4.0, 2026</p>
   <h2>I ran a national case competition</h2>
-  <img class="shot tall" src="img/caseunion.jpg" width="1300" height="377" style="object-position:50% 30%" alt="CaseUnion 4.0 banner, National Business Case Competition">
+  <div class="cup"><img src="img/cu-crowd.jpg" width="876" height="584" loading="lazy" alt="A full auditorium at the CaseUnion 4.0 finale at Masters' Union"><img src="img/cu-winners.jpg" width="876" height="584" loading="lazy" alt="The winning team with the ₹25,000 cheque at CaseUnion 4.0"><img src="img/cu-group.jpg" width="876" height="584" loading="lazy" alt="Finalists, judges and organisers on stage at CaseUnion 4.0"></div>
   <div class="big"><div><b>4,808</b><span>registrations</span></div><div><b>659</b><span>colleges</span></div><div><b>₹5.48 lakh</b><span>partner support</span></div><div><b>1,258</b><span>outreach messages</span></div></div>
   <dl class="rac"><div><dt class="mono">The win</dt><dd class="win">86 teams came to Gurugram for the finale. Students registered from 19 IIMs and 8 IITs.</dd></div>
   <div><dt class="mono">My move</dt><dd>Led seven competitions with the club presidents and led the deals with six partners. Built AI agents that helped write and send the outreach. Got 300 case copies free from Harvard Business Impact.</dd></div></dl>
@@ -229,6 +230,7 @@ h1{font-size:clamp(1.75rem,7.6vw,2.9rem);margin:8px 0 10px}.pics{gap:12px;margin
 <template id="d-cu" data-t="How I ran CaseUnion 4.0"><img src="img/caseunion.jpg" width="1200" height="420" alt="CaseUnion 4.0 banner: finale 12 December 2026, ₹5 lakh prize pool, with partner logos" style="margin:0 0 16px">
 <h3>The problem</h3><p>Seven student clubs each had a business case to run, and no single case could reach as many students as one festival. We also needed sponsors, and writing to everyone by hand was too slow.</p>
 <h3>What I did</h3><ul class="p"><li>Ran all seven as one festival, with each club president owning their own case.</li><li>Built AI agents that helped us send 1,258 outreach messages.</li><li>Led the deals with six partners: Aerostar, Jagriti Yatra, Thinking Spree, Ditto, Handpickd and Soultied.</li><li>Got four Harvard Business Impact cases, 75 copies each, free for participants.</li></ul>
+<h3>The finale</h3><div class="cup dlg-cup"><img src="img/cu-crowd.jpg" width="876" height="584" alt="A full auditorium at the CaseUnion 4.0 finale at Masters' Union"><img src="img/cu-winners.jpg" width="876" height="584" alt="The winning team with the ₹25,000 cheque at CaseUnion 4.0"><img src="img/cu-group.jpg" width="876" height="584" alt="Finalists, judges and organisers on stage at CaseUnion 4.0"></div>
 <h3>Registrations by case</h3><div id="bars"></div>
 <h3>What I'd do next time</h3><p>Track every competition from day one. 438 registrations could not be matched to a single case.</p></template>
 <template id="d-ni" data-t="Why pulse prices keep swinging"><h3>From +46% to -22% in two years</h3><p>Yearly change in retail pulse prices</p>
